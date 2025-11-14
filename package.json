@@ -4,8 +4,12 @@
   "main": "dist/http_client.js",
   "scripts": {
     "build": "tsc",
+    "build:client": "cd client && npm run build",
     "start": "node dist/http_client.js",
-    "dev": "ts-node src/http_client.ts"
+    "dev": "ts-node src/http_client.ts",
+    "server": "ts-node server/index.ts",
+    "client": "cd client && npm run dev",
+    "install:client": "cd client && npm install"
   },
   "devDependencies": {
     "@types/node": "^20.19.17",
@@ -15,5 +19,11 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "description": ""
+  "description": "",
+  "dependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.5",
+    "cors": "^2.8.5",
+    "express": "^5.1.0"
+  }
 }

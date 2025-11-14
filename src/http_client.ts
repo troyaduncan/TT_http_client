@@ -157,7 +157,10 @@ export async function TestCaseExecutionRestRequest(
   const protocol = isHttps ? https : http;
 
   return new Promise<TestexecutionResponse>((resolve, reject) => {
+    console.log(`🌐 Sending request to ${urlObj.hostname}:${urlObj.port || (isHttps ? 443 : 80)}${urlObj.pathname}`);
+    
     const req = protocol.request(options, (res) => {
+      console.log(`📡 Response status: ${res.statusCode}`);
       let responseData = "";
 
       res.setEncoding("utf8");
@@ -214,9 +217,20 @@ export async function TestCaseExecutionRestRequest(
     });
 
     req.on("error", (err) => {
+      console.error("❌ Request error:", err.message);
       reject(`Request error: ${err.message}`);
     });
 
+    req.on("timeout", () => {
+      console.error("⏱️  Request timeout");
+      req.destroy();
+      reject("Request timeout");
+    });
+
+    // Set timeout to 30 seconds
+    req.setTimeout(30000);
+
+    console.log("📤 Sending body content...");
     req.write(bodyContent);
     req.end();
   });

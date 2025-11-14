@@ -1,6 +1,6 @@
 # HTTP Test Case Execution Client
 
-A TypeScript HTTP/HTTPS client for automated test case execution against charging system interfaces. Sends structured test parameters via tab-delimited POST requests and automatically retrieves trace logs.
+A full-stack TypeScript application for automated test case execution against charging system interfaces. Features a React frontend with Express backend, sending structured test parameters via tab-delimited POST requests and automatically retrieving trace logs.
 
 ## Features
 
@@ -10,29 +10,78 @@ A TypeScript HTTP/HTTPS client for automated test case execution against chargin
 - 📊 **Automatic Log Retrieval** - Fetches trace logs from response hyperlinks
 - 🔒 **Type Safety** - Full TypeScript type definitions
 - ⚡ **Promise-based API** - Modern async/await patterns
+- 🎨 **React UI** - Modern web interface for test execution
+- 🚀 **Express API** - RESTful backend server
 
 ## Installation
 
 ```bash
+# Install root dependencies
 npm install
+
+# Install client dependencies
+npm run install:client
 ```
 
-## Building
+## Quick Start
+
+### Option 1: Run the Full Application (Frontend + Backend)
 
 ```bash
-# Compile TypeScript to JavaScript
-npm run build
+# Terminal 1 - Start backend server
+npm run server
 
-# Run compiled version
-npm start
+# Terminal 2 - Start React frontend
+npm run client
+```
 
-# Run TypeScript directly (development)
-npm run dev
+Then open http://localhost:3000 in your browser.
+
+### Option 2: Use as Library
+
+```bash
+# Run the example
+npx ts-node examples/basic-usage.ts
 ```
 
 ## Usage
 
-### Basic Example
+### Web Interface
+
+1. **Start the backend server:**
+   ```bash
+   npm run server
+   ```
+   Server runs on http://localhost:3001
+
+2. **Start the frontend:**
+   ```bash
+   npm run client
+   ```
+   Frontend runs on http://localhost:3000
+
+3. **Configure and Execute:**
+   - Open http://localhost:3000
+   - Configure Host ID, NT ID, and Interface URL
+   - Fill in charging parameters
+   - Click "Execute Test Case"
+   - View results including trace logs
+
+### API Endpoints
+
+#### `GET /api/health`
+Health check endpoint.
+
+#### `GET /api/config`
+Get current configuration.
+
+#### `POST /api/execute`
+Execute a test case. See API Reference below for request/response format.
+
+#### `POST /api/config`
+Update default configuration.
+
+### Library Usage Example
 
 ```typescript
 import {
@@ -225,13 +274,23 @@ See the `examples/` directory for complete working examples:
 ```
 http_client/
 ├── src/
-│   └── http_client.ts      # Main TypeScript source
+│   └── http_client.ts      # Core HTTP client library
+├── server/
+│   └── index.ts            # Express backend API
+├── client/                 # React frontend
+│   ├── src/
+│   │   ├── App.tsx        # Main React component
+│   │   ├── App.css        # Styles
+│   │   └── main.tsx       # React entry point
+│   ├── index.html
+│   ├── vite.config.ts
+│   └── package.json
 ├── examples/
-│   └── basic-usage.ts      # Example usage
-├── dist/                   # Compiled JavaScript output
-├── package.json            # Project configuration
-├── tsconfig.json           # TypeScript configuration
-└── README.md              # This file
+│   └── basic-usage.ts     # Example usage
+├── dist/                  # Compiled output
+├── package.json
+├── tsconfig.json
+└── README.md
 ```
 
 ## Development
@@ -244,9 +303,12 @@ http_client/
 ### Scripts
 
 ```bash
-npm run build   # Compile TypeScript
-npm start       # Run compiled code
-npm run dev     # Run with ts-node (no compilation)
+npm run server          # Start Express backend (port 3001)
+npm run client          # Start React frontend (port 3000)
+npm run build           # Build TypeScript library
+npm run build:client    # Build React frontend for production
+npm run dev             # Run example with ts-node
+npm run install:client  # Install client dependencies
 ```
 
 ## License
@@ -255,4 +317,4 @@ ISC
 
 ## Author
 
-(Add author information)
+Troy Duncan
